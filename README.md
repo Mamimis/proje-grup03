@@ -1,4 +1,6 @@
-﻿# MBLP131 Grup 03 - Otomatik Ubuntu Sunucu ve Kutuphane Uygulamasi
+﻿# MBLP131 Grup 03 - Kutuphane Yonetim Sistemi (KYS)
+
+Otomatik Ubuntu Server kurulumu, Docker Engine ve .NET 10 + PostgreSQL tabanli Kutuphane Yonetim Sistemi projesi.
 
 | Rol | Ad Soyad | Ogrenci No | Sorumluluk |
 |---|---|---|---|
