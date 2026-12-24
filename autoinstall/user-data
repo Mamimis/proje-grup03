@@ -1,0 +1,26 @@
+﻿#cloud-config
+autoinstall:
+  version: 1
+  locale: en_US.UTF-8
+  keyboard:
+    layout: tr
+  identity:
+    hostname: grup03-srv
+    username: gokhan
+    password: "$6$rounds=4096$saltsalt$8p4n/7Q6H2J9K1L3M5N7P9R2T4V6X8Z0A2C4E6G8I0K2M4O6Q8S0U2W4Y6a8c0e2g4i6k8m0o2q4s6u8w0y2"
+  storage:
+    layout:
+      name: direct
+  ssh:
+    install-server: true
+    allow-pw: true
+  packages:
+    - git
+    - curl
+    - ca-certificates
+  user-data:
+    runcmd:
+      - git clone https://github.com/Mamimis/proje-grup03.git /opt/proje
+      - sed -i 's/\r$//' /opt/proje/scripts/kurulum.sh
+      - chmod +x /opt/proje/scripts/kurulum.sh
+      - bash /opt/proje/scripts/kurulum.sh

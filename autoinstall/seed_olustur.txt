@@ -1,0 +1,8 @@
+﻿# Windows ile seed.iso olusturma (pycdlib):
+py -m pip install pycdlib
+py -c "import pycdlib; iso = pycdlib.PyCdlib(); iso.new(interchange_level=3, joliet=3, vol_ident='CIDATA'); iso.add_file('user-data', '/USER_DATA.;1', joliet_path='/user-data'); iso.add_file('meta-data', '/META_DATA.;1', joliet_path='/meta-data'); iso.write('seed.iso'); iso.close()"
+
+# Ubuntu ile seed.iso olusturma (cloud-image-utils):
+sudo apt install cloud-image-utils whois
+mkpasswd -m sha-512
+cloud-localds seed.iso user-data meta-data
