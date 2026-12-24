@@ -1,0 +1,32 @@
+﻿{
+  "istem_no": "P02",
+  "tarih": "2026-12-24",
+  "uye": "Gokhan Balci (R1)",
+  "arac": "Gemini",
+  "rol": "Ubuntu Server 24.04 autoinstall ve cloud-init uzmani",
+  "hedef": "Gozetimsiz kurulum yapan user-data, meta-data ve CIDATA seed.iso yapilandirmasi",
+  "baglam": {
+    "isletim_sistemi": "Ubuntu Server 24.04 LTS, VirtualBox",
+    "mevcut_dosyalar": ["autoinstall/user-data", "autoinstall/meta-data"],
+    "kullanici": "gokhan"
+  },
+  "kisitlar": [
+    "hostname grup03-srv olmali",
+    "parola duz metin yazilmamali, SHA-512 ozeti kullanilmali",
+    "runcmd ile GitHub deposu /opt/proje altina cekilip kurulum.sh baslatilmali"
+  ],
+  "araclar": ["cloud-init", "pycdlib", "mkpasswd"],
+  "adimlar": [
+    {"adim": 1, "tur": "planla", "is": "autoinstall bolumlerini ve paketleri belirle"},
+    {"adim": 2, "tur": "uygula", "is": "user-data ve meta-data dosyalarini olustur"},
+    {"adim": 3, "tur": "dogrula", "is": "seed.iso uretip VirtualBox uzerinde test et"},
+    {"adim": 4, "tur": "duzelt", "is": "hostname ve duz metin parola hatalarini gider"}
+  ],
+  "durma_olcutu": "Sanal makine el degmeden kurulur ve hostnamectl grup03-srv doner",
+  "cikti_bicimi": "YAML yapilandirmasi ve ISO uretim komutu",
+  "sonuc": {
+    "kullanildi": true,
+    "yapilan_degisiklikler": "ubuntu-vm olan hostname grup03-srv yapildi, late-commands duz metin parola kaldirildi, runcmd eklendi",
+    "ilgili_dosya": "autoinstall/user-data"
+  }
+}

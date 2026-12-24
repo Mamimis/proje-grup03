@@ -1,0 +1,33 @@
+﻿{
+  "istem_no": "P01",
+  "tarih": "2026-12-24",
+  "uye": "Muhammet Ali Degirmencioglu (R2)",
+  "arac": "Gemini",
+  "rol": "Ubuntu Server 24.04 ve Bash konusunda deneyimli sistem yoneticisi",
+  "hedef": "Docker Engine'i resmi depodan kuran, tekrar calistirilabilir ve log tutan kurulum.sh betigi",
+  "baglam": {
+    "isletim_sistemi": "Ubuntu Server 24.04 LTS, VirtualBox, kopru ag",
+    "mevcut_dosyalar": ["scripts/kurulum.sh"],
+    "kullanici": "root olarak calisir"
+  },
+  "kisitlar": [
+    "set -euo pipefail ile uyumlu olmali",
+    "docker.io paketini kullanma",
+    "Docker kuruluysa hicbir sey yapmadan cikmali",
+    "/var/log/proje-kurulum.log dosyasina kayit tutmali"
+  ],
+  "araclar": ["bash", "apt-get", "curl", "systemctl"],
+  "adimlar": [
+    {"adim": 1, "tur": "planla", "is": "Root ve Docker kurulum denetimlerini listele"},
+    {"adim": 2, "tur": "uygula", "is": "docker_kur() ve uygulama_baslat() fonksiyonlarini yaz"},
+    {"adim": 3, "tur": "dogrula", "is": "docker version ve hello-world ile test et"},
+    {"adim": 4, "tur": "duzelt", "is": "CRLF satir sonu hatasi olursa sed ile temizle"}
+  ],
+  "durma_olcutu": "hello-world calisir; betik ikinci kez hatasiz biter",
+  "cikti_bicimi": "Yalnizca Bash kodu ve kisa aciklama satirlari",
+  "sonuc": {
+    "kullanildi": true,
+    "yapilan_degisiklikler": "Windows CRLF satir sonlari icin runcmd icinde sed temizligi eklendi",
+    "ilgili_dosya": "scripts/kurulum.sh"
+  }
+}
