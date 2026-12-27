@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kutuphane
+      POSTGRES_USER: kys_user
+      POSTGRES_PASSWORD: ${DB_PAROLA:-KysGrup03Parola!}
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U kys_user -d kutuphane"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  app:
+    build: ./app
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings_Ana: "Host=db;Port=5432;Database=kutuphane;Username=kys_user;Password=${DB_PAROLA:-KysGrup03Parola!}"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  dbdata:

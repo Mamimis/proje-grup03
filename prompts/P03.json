@@ -1,0 +1,61 @@
+{
+  "istem_no": "P03",
+  "tarih": "2026-12-26",
+  "uye": "Omer Efe Tuncer (R3)",
+  "arac": "Gemini",
+  "rol": ".NET 10 (C# Minimal API), Npgsql ve Docker cok asamali derleme konusunda uzman yazilim mimari",
+  "hedef": "PostgreSQL 17 ile calisan, SQL enjeksiyonuna karsi parametreli ve transaction destekli Kutuphane Yonetim Sistemi Minimal API ve Dockerfile gelistirilmesi",
+  "baglam": {
+    "isletim_sistemi": "Ubuntu Server 24.04 LTS / Docker konteyner ortami",
+    "mevcut_dosyalar": [
+      "app/KutuphaneYonetimSistemi.csproj",
+      "app/Program.cs",
+      "app/Dockerfile",
+      "app/.dockerignore"
+    ],
+    "kullanici": "Konteyner ici ASP.NET Core 10 calisma zamani (port 8080)"
+  },
+  "kisitlar": [
+    "Hedef framework net10.0 ve Npgsql 9.0.2 paketi kullanilmali",
+    "Baglanti dizesi koda gomulmemeli, ConnectionStrings_Ana ortam degiskeninden okunmali",
+    "Baslangicta PostgreSQL icin 10 denemeli baglanti yeniden deneme dongusu bulunmali",
+    "Tum sorgularda yalnizca NpgsqlParameter kullanilmali, string birlestirme yapilmamali",
+    "Odunc verme ve iade islemleri Transaction icinde yurutulmeli, stok yoksa 409 Conflict donmeli",
+    "Cok asamali Dockerfile sdk:10.0 ile derleyip aspnet:10.0 ile KutuphaneYonetimSistemi.dll calistirmali"
+  ],
+  "araclar": ["dotnet", "Npgsql", "docker", "Minimal API"],
+  "adimlar": [
+    {
+      "adim": 1,
+      "tur": "planla",
+      "is": "KYS uc noktalarini (/saglik, /api/kitaplar, /api/uyeler, /api/odunc, /api/rapor), HTTP durum kodlarini ve DTO yapilarini tasarla"
+    },
+    {
+      "adim": 2,
+      "tur": "uygula",
+      "is": "KutuphaneYonetimSistemi.csproj, Program.cs ve cok asamali Dockerfile dosyalarini olustur"
+    },
+    {
+      "adim": 3,
+      "tur": "dogrula",
+      "is": "SQL tablo/sutun adlarinin db/init.sql ile, DLL adinin Dockerfile ile ve ConnectionStrings_Ana anahtarinin compose.yaml ile eslesmesini kontrol et"
+    },
+    {
+      "adim": 4,
+      "tur": "duzelt",
+      "is": "JSON Turkce karakter kodlamasi, bos stok kontrolu ve cift iade icin 409 Conflict durum kodlarini iyilestir"
+    }
+  ],
+  "durma_olcutu": "Tum uc noktalar 200/201/400/404/409 durum kodlariyla tutarli JSON doner ve Dockerfile hatasiz derlenir",
+  "cikti_bicimi": "C# Minimal API kodu, .csproj dosyasi ve cok asamali Dockerfile",
+  "sonuc": {
+    "kullanildi": true,
+    "yapilan_degisiklikler": "NpgsqlDataSource ve 10 denemeli baslangic retry dongusu, NpgsqlParameter tabanli 9 uc nokta, transaction destekli odunc/iade ve cok asamali .NET 10 Dockerfile olusturuldu",
+    "ilgili_dosyalar": [
+      "app/KutuphaneYonetimSistemi.csproj",
+      "app/Program.cs",
+      "app/Dockerfile",
+      "app/.dockerignore"
+    ]
+  }
+}

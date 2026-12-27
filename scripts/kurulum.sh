@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 # kurulum.sh - Grup 03: Docker Engine kurar, uygulamayi derler ve baslatir
 set -euo pipefail
 

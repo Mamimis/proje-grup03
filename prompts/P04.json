@@ -1,0 +1,58 @@
+{
+  "istem_no": "P04",
+  "tarih": "2026-12-26",
+  "uye": "Beyza Nur Narman (R4)",
+  "arac": "Gemini",
+  "rol": "PostgreSQL 17 veritabani tasarimi, Docker Compose orkestrasyonu ve sistem butunlestirme test uzmani",
+  "hedef": "Iliskisel KYS veritabani semasini (db/init.sql), otomatik baslayan compose.yaml yapisini ve uc noktadan uca API test betigini (scripts/test.sh) olusturmak",
+  "baglam": {
+    "isletim_sistemi": "Ubuntu Server 24.04 LTS (/opt/proje altinda kurulum.sh ile calisir)",
+    "mevcut_dosyalar": [
+      "db/init.sql",
+      "compose.yaml",
+      "scripts/test.sh"
+    ],
+    "kullanici": "Docker Compose ve root/sudo kurulum otomasyonu"
+  },
+  "kisitlar": [
+    "En az 4 iliskili tablo (yazarlar, kitaplar, uyeler, odunc_islemleri) ve her tabloda en az 10 satir Turkce veri bulunmali",
+    "compose.yaml icinde postgres:17 imaji, dbdata kalici birimi ve init.sql salt okunur baglantisi olmali",
+    "El ile .env olusturmaya gerek kalmadan ${DB_PAROLA:-KysGrup03Parola!} varsayilan degeri kullanilmali",
+    "db servisinde pg_isready saglik denetimi, app servisinde service_healthy bagimliligi ve her iki serviste restart: unless-stopped olmali",
+    "scripts/test.sh set -euo pipefail ile yazilmali ve tum uc noktalari ile odunc/iade dongusunu dogrulamali"
+  ],
+  "araclar": ["postgresql-17", "docker-compose", "bash", "curl"],
+  "adimlar": [
+    {
+      "adim": 1,
+      "tur": "planla",
+      "is": "4 tablo arasindaki yabanci anahtar iliskilerini, stok kisitlarini ve ornek veri tutarliligini planla"
+    },
+    {
+      "adim": 2,
+      "tur": "uygula",
+      "is": "db/init.sql, compose.yaml ve scripts/test.sh dosyalarini yaz"
+    },
+    {
+      "adim": 3,
+      "tur": "dogrula",
+      "is": "Tablo/sutun isimlerini, healthcheck ve ConnectionStrings_Ana ayarini, seed stok tutarliligini ve test.sh satir sonlarini kontrol et"
+    },
+    {
+      "adim": 4,
+      "tur": "duzelt",
+      "is": "pg_isready TCP denetimi ve CRLF satir sonu riskine karsi LF bicimlendirmesini duzelt"
+    }
+  ],
+  "durma_olcutu": "docker compose up -d --build tek seferde ayaga kalkar ve scripts/test.sh tum adimlardan sifir cikis koduyla gecer",
+  "cikti_bicimi": "SQL DDL/DML betigi, Docker Compose YAML yapilandirmasi ve Bash test betigi",
+  "sonuc": {
+    "kullanildi": true,
+    "yapilan_degisiklikler": "12 yazar, 14 kitap, 10 uye ve 12 odunc islemi iceren db/init.sql, healthcheck ve dbdata birimli compose.yaml ile curl tabanli scripts/test.sh olusturuldu",
+    "ilgili_dosyalar": [
+      "db/init.sql",
+      "compose.yaml",
+      "scripts/test.sh"
+    ]
+  }
+}
