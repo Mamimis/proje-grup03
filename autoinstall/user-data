@@ -6,8 +6,8 @@ autoinstall:
     layout: tr
   identity:
     hostname: grup03-srv
-    username: gokhan
-    password: "$6$rounds=4096$saltsalt$8p4n/7Q6H2J9K1L3M5N7P9R2T4V6X8Z0A2C4E6G8I0K2M4O6Q8S0U2W4Y6a8c0e2g4i6k8m0o2q4s6u8w0y2"
+    username: grup03
+    password: "$6$UkQ/h3PvzXyQ/opI$Vu.jXRKmVtp9oHomoU1uN6pfDUYaquZpvIDPFmvQmVXKlgZZhPkBiTXrly6z0kIdrILmxI5tI9HgPAXkRYSEh."
   storage:
     layout:
       name: direct
